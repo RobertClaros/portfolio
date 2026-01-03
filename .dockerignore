@@ -1,0 +1,10 @@
+node_modules
+.next
+build
+dist
+.git
+.turbo
+npm-debug.log
+yarn-error.log
+.env.local
+.env
