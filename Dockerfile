@@ -1,4 +1,4 @@
-# CAMBIO AQUÍ: Usamos Node 20 en lugar de 18
+# Version v1.3 - Portfolio con AI Assistant y diseño minimalista
 FROM node:20-alpine AS base
 
 # 1. Pruning

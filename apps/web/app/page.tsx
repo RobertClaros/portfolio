@@ -1,19 +1,32 @@
+import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
+import AboutSection from "./components/AboutSection";
+import SkillsSection from "./components/SkillsSection";
 import ProjectGrid from "./components/ProjectGrid";
-import ChatWrapper from "./components/ChatWrapper"; // ✅ usamos el wrapper
+import ContactSection from "./components/ContactSection";
+import Footer from "./components/Footer";
+import ChatWrapper from "./components/ChatWrapper";
 
 export default function Home() {
   return (
     <>
-      {/* Chat solo se carga en cliente gracias al wrapper */}
+      {/* Chat wrapper for client-side only loading */}
       <ChatWrapper />
-      <main className="flex min-h-screen flex-col items-center justify-center bg-black text-white p-6 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gray-800 via-black to-black opacity-50 z-0"></div>
-        <div className="z-10">
-          <HeroSection />
-          <ProjectGrid />
-        </div>
+
+      {/* Header Navigation */}
+      <Header />
+
+      {/* Main Content */}
+      <main id="main-content">
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectGrid />
+        <ContactSection />
       </main>
+
+      {/* Footer */}
+      <Footer />
     </>
   );
 }

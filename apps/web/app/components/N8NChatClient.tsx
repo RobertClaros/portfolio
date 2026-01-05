@@ -19,18 +19,18 @@ export default function N8NChatClient() {
       loadPreviousSession: true,
       defaultLanguage: "en",
       initialMessages: [
-        "👋 ¡Hola! Soy Robert Claros.",
-        "Bienvenido a mi portafolio. ¿Te gustaría conocer mis proyectos o agendar una reunión conmigo?",
+        "👋 Hi! I'm Robert Claros.",
+        "Welcome to my portfolio. Would you like to know about my projects or schedule a meeting with me?",
       ],
       i18n: {
         en: {
-          title: "Asistente de Portafolio",
+          title: "Portfolio Assistant",
           subtitle:
-            "Consulta sobre experiencia, proyectos y habilidades de Robert Claros.",
+            "Ask about Robert Claros' experience, projects, and skills.",
           footer: "",
-          getStarted: "Iniciar conversación",
-          inputPlaceholder: "Escribe tu consulta técnica o profesional...",
-          closeButtonTooltip: "Cerrar chat",
+          getStarted: "Start Conversation",
+          inputPlaceholder: "Type your technical or professional query...",
+          closeButtonTooltip: "Close chat",
         },
       },
       theme: {

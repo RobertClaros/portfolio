@@ -1,8 +1,14 @@
 declare global {
   interface Window {
-    n8nChatInstance?: any;
+    n8nChatInstance?: {
+      open: () => void;
+      close: () => void;
+      isOpen: () => boolean;
+    };
     n8nChatLoaded?: boolean;
-    WebChat?: any;
+    WebChat?: {
+      create: (options: Record<string, unknown>) => Promise<void>;
+    };
   }
 }
 

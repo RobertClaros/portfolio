@@ -1,8 +1,69 @@
 "use client";
 
 import Image from "next/image";
+import { Badge } from "@repo/ui/badge";
+import { Button } from "@repo/ui/button";
+import { useLanguage } from "./LanguageProvider";
+import MotionFade from "./animations/MotionFade";
+
+interface Project {
+  title: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  demoUrl?: string;
+  githubUrl?: string;
+  featured?: boolean;
+}
+
+const getProjects = (language: "es" | "en"): Project[] => [
+  {
+    title:
+      language === "es"
+        ? "VENUS - Ecosistema IA Autohospedado"
+        : "VENUS - Self-Hosted AI Ecosystem",
+    description:
+      language === "es"
+        ? "Infraestructura autohospedada completa con Ubuntu Server, CasaOS, flujos n8n con Agentes IA, y Túneles Cloudflare para acceso externo seguro. Automatiza consultas profesionales y programación de reuniones."
+        : "Complete self-hosted infrastructure with Ubuntu Server, CasaOS, n8n workflows with AI Agents, and Cloudflare Tunnels for secure external access. Automates professional inquiries and meeting scheduling.",
+    image: "/agent-no-bg.png",
+    technologies: [
+      "Ubuntu Server",
+      "n8n",
+      "AI Agents",
+      "Cloudflare",
+      "Docker",
+      "Node.js",
+    ],
+    featured: true,
+  },
+  {
+    title:
+      language === "es"
+        ? "JalaSoft - Plataforma de Mantenimiento y Alquiler"
+        : "JalaSoft - Maintenance & Rental Platform",
+    description:
+      language === "es"
+        ? "Plataforma modular basada en microservicios para gestionar órdenes de trabajo de mantenimiento, inventario y alquileres de venues. Features gestión de estado Redux Toolkit y despliegue AWS con PostgreSQL."
+        : "Modular, microservices-based platform for managing maintenance work orders, inventory, and venue rentals. Features Redux Toolkit state management and AWS deployment with PostgreSQL.",
+    image: "/agent.jpg",
+    technologies: [
+      "Next.js",
+      "React",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "AWS",
+      "Redux Toolkit",
+    ],
+  },
+];
 
 export default function ProjectGrid() {
+  const { t, language } = useLanguage();
+
+  const projects = getProjects(language);
+
   const openChat = () => {
     if (typeof window !== "undefined" && window.n8nChatInstance) {
       window.n8nChatInstance.open();
@@ -10,19 +71,183 @@ export default function ProjectGrid() {
   };
 
   return (
-    <div className="flex justify-center mt-12 w-full">
-      <button
-        onClick={openChat}
-        className="group flex flex-col items-center p-4 rounded-lg bg-gray-900 hover:bg-gray-800 transition duration-300"
-      >
-        <Image src="/agent-no-bg.png" width={128} height={128} alt="AI" />
-        <h2 className="mb-1 text-2xl font-semibold text-blue-400 group-hover:text-blue-300">
-          AI Agent →
-        </h2>
-        <p className="text-sm text-gray-400 group-hover:text-gray-300">
-          Interact with my smart assistant.
-        </p>
-      </button>
-    </div>
+    <section id="projects" className="section-padding">
+      <div className="container-max">
+        <MotionFade>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
+              {t("projects.title")}
+            </h2>
+            <p className="text-lg text-slate-800 max-w-2xl mx-auto">
+              {t("projects.subtitle")}
+            </p>
+          </div>
+        </MotionFade>
+
+        <div className="space-y-16 mb-16">
+          {projects.map((project, index) => (
+            <MotionFade key={project.title} delay={index * 0.15}>
+              <div className="max-w-4xl mx-auto">
+                <div className="text-center mb-8">
+                  {project.featured && (
+                    <Badge variant="primary" className="mb-4 bg-violet-600/90">
+                      ⭐{" "}
+                      {language === "es"
+                        ? "Proyecto Destacado"
+                        : "Featured Project"}
+                    </Badge>
+                  )}
+                  <h3 className="text-3xl md:text-4xl font-bold text-white mb-6 hover:text-violet-400 transition-colors">
+                    {project.title}
+                  </h3>
+                </div>
+
+                <p className="text-lg text-slate-300 leading-relaxed text-center mb-8">
+                  {project.description}
+                </p>
+
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <p className="text-sm text-slate-800 mb-4 uppercase tracking-wider">
+                      {t("projects.technologies")}
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-2">
+                      {project.technologies.map((tech) => (
+                        <Badge
+                          key={tech}
+                          variant="secondary"
+                          className="bg-slate-700/50 text-slate-300 border-slate-600"
+                        >
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      onClick={openChat}
+                      className="flex-1 sm:flex-initial"
+                    >
+                      💬 {language === "es" ? "Ver Demo" : "View Demo"}
+                    </Button>
+                    <Button
+                      size="lg"
+                      variant="ghost"
+                      onClick={openChat}
+                      className="flex-1 sm:flex-initial"
+                    >
+                      🤖 {language === "es" ? "Asistente IA" : "AI Assistant"}
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Divider between projects */}
+                {index < projects.length - 1 && (
+                  <div className="mt-16 flex justify-center">
+                    <div className="w-24 h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div>
+                  </div>
+                )}
+              </div>
+            </MotionFade>
+          ))}
+        </div>
+
+        <MotionFade delay={0.5}>
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-violet-900/30 via-purple-900/20 to-teal-900/30 backdrop-blur-sm border border-violet-600/20">
+            <div className="absolute inset-0 bg-gradient-to-r from-violet-600/10 to-teal-600/10"></div>
+            <div className="relative p-12">
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div className="text-left max-w-2xl">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-violet-600/20 rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-6 h-6 text-violet-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                        />
+                      </svg>
+                    </div>
+                    <Badge
+                      variant="primary"
+                      className="bg-violet-600/90 text-white border-violet-500"
+                    >
+                      {language === "es" ? "Potenciado por IA" : "AI Powered"}
+                    </Badge>
+                  </div>
+                  <h3 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+                    {language === "es"
+                      ? "Conoce tu Asistente IA"
+                      : "Meet Your AI Assistant"}
+                  </h3>
+                  <p className="text-lg text-slate-300 mb-6 leading-relaxed">
+                    {language === "es"
+                      ? "¿Tienes preguntas sobre mis proyectos, quieres discutir colaboraciones potenciales o necesitas conocimientos técnicos? Mi asistente IA está entrenado con todo mi portafolio y puede proporcionar información detallada sobre mi trabajo, tecnologías y experiencia."
+                      : "Have questions about my projects, want to discuss potential collaborations, or need technical insights? My AI assistant is trained on my entire portfolio and can provide detailed information about my work, technologies, and experience."}
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button
+                      onClick={openChat}
+                      size="lg"
+                      className="group bg-violet-600 hover:bg-violet-700 text-white border-violet-600"
+                    >
+                      <span>
+                        {language === "es"
+                          ? "Iniciar Conversación"
+                          : "Start Conversation"}
+                      </span>
+                      <svg
+                        className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M17 8l4 4m0 0l-4 4m4-4H3"
+                        />
+                      </svg>
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      onClick={openChat}
+                      className="border-violet-400/30 text-violet-400 hover:bg-violet-400/10"
+                    >
+                      {language === "es" ? "Más Información" : "Learn More"}
+                    </Button>
+                  </div>
+                </div>
+                <div className="lg:w-96">
+                  <Image
+                    src="/agent.jpg"
+                    alt={
+                      language === "es"
+                        ? "Asistente IA virtual"
+                        : "Virtual AI assistant"
+                    }
+                    width={384}
+                    height={256}
+                    className="rounded-2xl shadow-2xl"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </MotionFade>
+      </div>
+    </section>
   );
 }
