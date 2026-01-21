@@ -1,26 +1,67 @@
 @import "tailwindcss";
+@import "./styles/typography.css";
 
 /* CSS Custom Properties for theme variables */
 :root {
-  --background: 0 0% 0%;
-  --foreground: 0 0% 5%;
-  --muted: 240 3% 15%;
-  --muted-foreground: 240 5% 65%;
-  --accent: 240 3% 20%;
+  /* Enhanced Dark Mode - Deep Space Theme */
+  --background: 240 10% 3%;
+  --foreground: 0 0% 98%;
+  --muted: 240 5% 12%;
+  --muted-foreground: 240 4% 65%;
+  --accent: 240 4% 18%;
   --accent-foreground: 0 0% 100%;
-  --border: 240 4% 16%;
-  --ring: 238 84% 67%;
+  --border: 240 3% 22%;
+  --ring: 263 70% 50%;
+
+  /* Enhanced semantic colors */
+  --surface: 240 6% 8%;
+  --surface-variant: 240 5% 15%;
+  --primary: 263 70% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 160 60% 45%;
+  --secondary-foreground: 0 0% 100%;
+  --destructive: 0 62% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --warning: 38 92% 55%;
+  --warning-foreground: 0 0% 100%;
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+
+  /* Gradient stops for dark theme */
+  --gradient-from: 263 70% 50%;
+  --gradient-via: 160 60% 45%;
+  --gradient-to: 263 70% 50%;
 }
 
 .light {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
-  --muted: 220 14% 96%;
-  --muted-foreground: 220 9% 46%;
-  --accent: 220 14% 96%;
-  --accent-foreground: 220 9% 10%;
-  --border: 220 13% 91%;
-  --ring: 222 84% 5%;
+  /* Enhanced Light Mode - Vibrant Sunrise Theme */
+  --background: 0 0% 98%;
+  --foreground: 240 10% 15%;
+  --muted: 220 8% 92%;
+  --muted-foreground: 220 7% 55%;
+  --accent: 220 12% 96%;
+  --accent-foreground: 220 9% 15%;
+  --border: 220 11% 88%;
+  --ring: 221 83% 53%;
+
+  /* Enhanced semantic colors */
+  --surface: 0 0% 100%;
+  --surface-variant: 220 13% 95%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 346 87% 50%;
+  --secondary-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --warning: 38 95% 60%;
+  --warning-foreground: 0 0% 100%;
+  --success: 142 76% 50%;
+  --success-foreground: 0 0% 100%;
+
+  /* Gradient stops for light theme */
+  --gradient-from: 346 87% 50%;
+  --gradient-via: 38 95% 60%;
+  --gradient-to: 221 83% 53%;
 }
 
 /* Custom styles for portfolio */
@@ -33,36 +74,151 @@
 }
 
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-400 via-teal-400 to-violet-400;
+  background: linear-gradient(
+    to right,
+    hsl(var(--gradient-from)),
+    hsl(var(--gradient-via)),
+    hsl(var(--gradient-to))
+  );
+  @apply bg-clip-text text-transparent;
+}
+
+.gradient-text-animated {
+  background: linear-gradient(
+    270deg,
+    hsl(var(--gradient-from)),
+    hsl(var(--gradient-via)),
+    hsl(var(--gradient-to)),
+    hsl(var(--gradient-from))
+  );
+  background-size: 400% 400%;
+  @apply bg-clip-text text-transparent;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 25%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 75%;
+  }
 }
 
 .border-glow {
   box-shadow:
-    0 0 20px rgba(147, 51, 234, 0.3),
-    0 0 40px rgba(20, 184, 166, 0.2);
+    0 0 20px hsl(var(--gradient-from) / 0.4),
+    0 0 40px hsl(var(--gradient-via) / 0.3),
+    0 0 60px hsl(var(--gradient-to) / 0.2);
+}
+
+.border-glow-animated {
+  box-shadow:
+    0 0 20px hsl(var(--gradient-from) / 0.4),
+    0 0 40px hsl(var(--gradient-via) / 0.3),
+    0 0 60px hsl(var(--gradient-to) / 0.2);
+  animation: glow-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse {
+  0% {
+    box-shadow:
+      0 0 20px hsl(var(--gradient-from) / 0.2),
+      0 0 40px hsl(var(--gradient-via) / 0.1),
+      0 0 60px hsl(var(--gradient-to) / 0.05);
+  }
+  100% {
+    box-shadow:
+      0 0 30px hsl(var(--gradient-from) / 0.6),
+      0 0 50px hsl(var(--gradient-via) / 0.4),
+      0 0 70px hsl(var(--gradient-to) / 0.3);
+  }
 }
 
 .glass-effect {
   background: hsl(var(--background) / 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid hsl(var(--border));
+  backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid hsl(var(--border) / 0.5);
+  box-shadow:
+    0 8px 32px hsl(var(--foreground) / 0.1),
+    inset 0 1px 0 hsl(var(--foreground) / 0.1);
 }
 
 .glass-light {
-  background: hsl(var(--accent) / 0.6);
-  backdrop-filter: blur(4px);
+  background: hsl(var(--surface) / 0.7);
+  backdrop-filter: blur(8px) saturate(180%);
+  border: 1px solid hsl(var(--border) / 0.3);
+  box-shadow:
+    0 4px 16px hsl(var(--foreground) / 0.05),
+    inset 0 1px 0 hsl(var(--foreground) / 0.05);
+}
+
+.glass-morphism {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--surface) / 0.1),
+    hsl(var(--surface) / 0.3)
+  );
+  backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid hsl(var(--border) / 0.2);
+  box-shadow:
+    0 16px 64px hsl(var(--foreground) / 0.15),
+    inset 0 2px 0 hsl(var(--foreground) / 0.2),
+    inset 0 -2px 0 hsl(var(--foreground) / 0.05);
 }
 
 .card-hover {
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  perspective: 1000px;
 }
 
 .card-hover:hover {
   background: hsl(var(--accent) / 0.5);
   border-color: hsl(var(--ring) / 0.3);
+  transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
   box-shadow:
-    0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -2px rgb(0 0 0 / 0.05);
+    0 25px 50px -12px hsl(var(--foreground) / 0.25),
+    0 20px 25px -5px hsl(var(--foreground) / 0.1),
+    inset 0 1px 0 hsl(var(--foreground) / 0.1);
+}
+
+.card-hover:active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    hsl(var(--gradient-from) / 0.8),
+    hsl(var(--gradient-via) / 0.4),
+    hsl(var(--gradient-to) / 0.1)
+  );
+  filter: blur(40px);
+  animation: orb-float 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
 }
 
 /* Animation utilities */
@@ -73,15 +229,56 @@
 @keyframes float {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-10px) rotate(1deg);
   }
 }
 
 .animate-float {
   animation: float 3s ease-in-out infinite;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+@keyframes bounce-subtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 30s linear infinite;
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-scale-pulse {
+  animation: scale-pulse 4s ease-in-out infinite;
+}
+
+@keyframes scale-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
 }
 
 /* Scrollbar styling */
@@ -107,28 +304,463 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Micro-interactions */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: hsl(var(--foreground) / 0.3);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.6s,
+    height 0.6s;
+}
+
+.ripple:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.magnetic-hover {
+  transition: transform 0.2s ease-out;
+}
+
+.magnetic-hover:hover {
+  transform: scale(1.02);
+}
+
+.stagger-animation > * {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: stagger-in 0.6s ease-out forwards;
+}
+
+.stagger-animation > *:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.stagger-animation > *:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.stagger-animation > *:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.stagger-animation > *:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.stagger-animation > *:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+@keyframes stagger-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Focus styles for accessibility */
 *:focus {
   @apply outline-none ring-2 ring-violet-500 ring-offset-2 ring-offset-black;
 }
 
-/* Selection text color */
+/* Enhanced selection and highlight */
 ::selection {
-  @apply bg-violet-600/30 text-white;
+  background: hsl(var(--gradient-from) / 0.3);
+  color: hsl(var(--foreground));
 }
 
-/* Remove default button styles */
+::-moz-selection {
+  background: hsl(var(--gradient-from) / 0.3);
+  color: hsl(var(--foreground));
+}
+
+/* Enhanced scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--gradient-from)),
+    hsl(var(--gradient-via)),
+    hsl(var(--gradient-to))
+  );
+  border-radius: 6px;
+  border: 2px solid hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--gradient-from) / 0.8),
+    hsl(var(--gradient-via) / 0.8),
+    hsl(var(--gradient-to) / 0.8)
+  );
+}
+
+/* Enhanced button styles */
 button {
-  @apply focus:outline-none;
+  @apply focus:outline-none transition-all duration-200 ease-out;
 }
 
-/* Link styles */
+button:active {
+  transform: scale(0.95);
+}
+
+/* Enhanced link styles */
 a {
-  @apply transition-colors duration-200;
+  @apply transition-all duration-300 ease-out relative;
 }
 
-/* Input styles */
+a:hover {
+  color: hsl(var(--gradient-from));
+}
+
+a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    hsl(var(--gradient-from)),
+    hsl(var(--gradient-to))
+  );
+  transition: width 0.3s ease;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* Enhanced input styles */
 input,
 textarea {
-  @apply focus:ring-violet-500 focus:border-violet-500;
+  @apply transition-all duration-300 ease-out focus:ring-2 focus:ring-offset-2;
+  background: hsl(var(--surface) / 0.5);
+  border: 1px solid hsl(var(--border));
+}
+
+input:focus,
+textarea:focus {
+  border-color: hsl(var(--gradient-from));
+  box-shadow: 0 0 0 3px hsl(var(--gradient-from) / 0.1);
+}
+
+/* ============================================================================
+   HIGH-TECH MODERN DESIGN - Professional Tech Platform Aesthetics
+   ============================================================================ */
+
+/* Enhanced project cards with premium glassmorphism */
+.project-card {
+  @apply bg-zinc-900/40 backdrop-blur-xl rounded-2xl transition-all duration-300;
+  border: 1px solid hsl(0 0% 100% / 0.1);
+  box-shadow:
+    0 20px 25px -5px hsl(240 10% 3% / 0.3),
+    0 10px 10px -5px hsl(240 10% 3% / 0.2),
+    inset 0 1px 0 hsl(0 0% 100% / 0.08),
+    inset 0 -1px 0 hsl(0 0% 0% / 0.2);
+}
+
+/* Light mode project cards */
+.light .project-card {
+  @apply bg-white/60 backdrop-blur-xl;
+  border: 1px solid hsl(0 0% 0% / 0.05);
+  box-shadow:
+    0 20px 25px -5px hsl(0 0% 0% / 0.1),
+    0 10px 10px -5px hsl(0 0% 0% / 0.05),
+    inset 0 1px 0 hsl(0 0% 100% / 0.9),
+    inset 0 -1px 0 hsl(0 0% 0% / 0.1);
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  border-color: hsl(263 70% 50% / 0.3);
+  box-shadow:
+    0 25px 50px -12px hsl(240 10% 3% / 0.4),
+    0 15px 25px -5px hsl(240 10% 3% / 0.3),
+    inset 0 1px 0 hsl(0 0% 100% / 0.12),
+    inset 0 -1px 0 hsl(0 0% 0% / 0.2),
+    0 0 0 1px hsl(263 70% 50% / 0.1);
+}
+
+.light .project-card:hover {
+  transform: translateY(-2px);
+  border-color: hsl(263 70% 50% / 0.2);
+  box-shadow:
+    0 25px 50px -12px hsl(0 0% 0% / 0.15),
+    0 15px 25px -5px hsl(0 0% 0% / 0.1),
+    inset 0 1px 0 hsl(0 0% 100% / 0.95),
+    inset 0 -1px 0 hsl(0 0% 0% / 0.15),
+    0 0 0 1px hsl(263 70% 50% / 0.05);
+}
+
+/* VENUS Project - Premium Tech Styling */
+.project-venus {
+  @apply relative overflow-hidden;
+  background: linear-gradient(145deg, hsl(240 5% 7%), hsl(240 7% 4%));
+  border: 1px solid hsl(263 70% 50% / 0.2);
+  box-shadow:
+    0 25px 50px -12px hsl(240 10% 3% / 0.5),
+    0 0 0 1px hsl(263 70% 50% / 0.15),
+    inset 0 1px 0 hsl(0 0% 100% / 0.15),
+    inset 0 -1px 0 hsl(0 0% 0% / 0.2);
+}
+
+/* Premium glow effect for VENUS */
+.project-venus::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(263 70% 50% / 0.6),
+    hsl(181 98% 38% / 0.6),
+    transparent
+  );
+  animation: scan-line 3s linear infinite;
+}
+
+.project-venus::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    45deg,
+    hsl(263 70% 50% / 0.2),
+    transparent,
+    hsl(181 98% 38% / 0.2),
+    transparent
+  );
+  border-radius: 1rem;
+  z-index: -1;
+  opacity: 0.5;
+  filter: blur(30px);
+  animation: rotate-glow 20s linear infinite;
+}
+
+/* Premium typography */
+.dark .text-title {
+  @apply font-semibold text-zinc-100 tracking-tight;
+}
+
+.dark .text-description {
+  @apply text-zinc-400 leading-relaxed;
+  letter-spacing: 0.01em;
+}
+
+.dark .text-subtitle {
+  @apply font-medium text-zinc-500 tracking-wide uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Light mode typography */
+.light .text-title {
+  @apply font-semibold text-zinc-900 tracking-tight;
+}
+
+.light .text-description {
+  @apply text-zinc-700 leading-relaxed;
+  letter-spacing: 0.01em;
+}
+
+.light .text-subtitle {
+  @apply font-medium text-zinc-600 tracking-wide uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Premium technology badges */
+.dark .badge-tech {
+  @apply bg-zinc-900/60 text-zinc-300 border-zinc-700/60 font-medium;
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(240 5% 20% / 0.8);
+  box-shadow:
+    0 2px 4px hsl(240 10% 3% / 0.2),
+    inset 0 1px 0 hsl(0 0% 100% / 0.05);
+  transition: all 0.2s ease;
+}
+
+.light .badge-tech {
+  @apply bg-zinc-100/80 text-zinc-700 border-zinc-300/60 font-medium;
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(210 20% 85% / 0.8);
+  box-shadow:
+    0 2px 4px hsl(0 0% 0% / 0.05),
+    inset 0 1px 0 hsl(0 0% 100% / 0.8);
+  transition: all 0.2s ease;
+}
+
+.badge-tech:hover {
+  border-color: hsl(263 70% 50% / 0.4);
+  transform: translateY(-1px);
+}
+
+/* High-tech button styling */
+.dark .btn-glass {
+  @apply bg-zinc-900/40 backdrop-blur-xl border-zinc-700/50 text-zinc-200 font-medium;
+  box-shadow:
+    0 4px 6px -1px hsl(240 10% 3% / 0.2),
+    0 2px 4px -1px hsl(240 10% 3% / 0.1),
+    inset 0 1px 0 hsl(0 0% 100% / 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid hsl(240 5% 20% / 0.8);
+}
+
+.btn-glass:hover {
+  @apply bg-zinc-800/60 text-zinc-100;
+  border-color: hsl(263 70% 50% / 0.3);
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 15px -3px hsl(240 10% 3% / 0.3),
+    0 4px 6px -2px hsl(240 10% 3% / 0.2),
+    0 0 0 1px hsl(263 70% 50% / 0.2),
+    inset 0 1px 0 hsl(0 0% 100% / 0.08);
+}
+
+/* Premium VENUS button */
+.dark .btn-venus {
+  @apply bg-gradient-to-r from-cyan-600/20 to-violet-600/20 backdrop-blur-xl border-cyan-500/30 text-cyan-300 font-semibold;
+  box-shadow:
+    0 4px 6px -1px hsl(181 98% 38% / 0.2),
+    0 2px 4px -1px hsl(263 70% 50% / 0.2),
+    inset 0 1px 0 hsl(181 98% 38% / 0.1),
+    0 0 0 1px hsl(181 98% 38% / 0.15);
+  border: 1px solid hsl(181 98% 38% / 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-venus::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(181 98% 38% / 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn-venus:hover {
+  @apply from-cyan-600/30 to-violet-600/30 text-cyan-200;
+  border-color: hsl(181 98% 38% / 0.5);
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 25px -5px hsl(181 98% 38% / 0.3),
+    0 10px 10px -5px hsl(263 70% 50% / 0.2),
+    inset 0 1px 0 hsl(181 98% 38% / 0.15),
+    0 0 0 1px hsl(181 98% 38% / 0.25);
+}
+
+.btn-venus:hover::before {
+  left: 100%;
+}
+
+/* Animations */
+@keyframes scan-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes rotate-glow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* VENUS Project Special Styling */
+.project-venus {
+  @apply relative;
+  background: linear-gradient(
+    135deg,
+    hsl(263 70% 50% / 0.1),
+    hsl(240 10% 3% / 0.3)
+  );
+  border-color: hsl(263 70% 50% / 0.2);
+  box-shadow:
+    0 16px 64px hsl(240 10% 3% / 0.4),
+    0 0 0 1px hsl(263 70% 50% / 0.1),
+    inset 0 1px 0 hsl(0 0% 100% / 0.15),
+    0 0 40px hsl(263 70% 50% / 0.15);
+}
+
+/* Subtle glow effect for VENUS */
+.project-venus::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(
+    45deg,
+    hsl(263 70% 50% / 0.3),
+    hsl(160 60% 45% / 0.2),
+    hsl(263 70% 50% / 0.3)
+  );
+  border-radius: 1rem;
+  z-index: -1;
+  opacity: 0.7;
+  filter: blur(20px);
+}
+
+/* Enhanced typography */
+.dark .text-title {
+  @apply font-medium text-slate-200;
+}
+
+.dark .text-description {
+  @apply font-light text-slate-400 leading-relaxed;
+}
+
+.dark .text-subtitle {
+  @apply font-medium text-slate-500;
+}
+
+/* Enhanced badges with better contrast */
+.dark .badge-tech {
+  @apply bg-zinc-800/60 text-zinc-200 border-zinc-700/50 font-light;
+  backdrop-filter: blur(8px);
+}
+
+/* Improved button styling */
+.dark .btn-glass {
+  @apply bg-white/5 backdrop-blur-md border-white/20 text-slate-200 hover:bg-white/10 transition-all duration-300;
+}
+
+/* Special VENUS button */
+.dark .btn-venus {
+  @apply bg-gradient-to-r from-violet-600/20 to-teal-600/20 backdrop-blur-md border-violet-500/30 text-violet-300 hover:from-violet-600/30 hover:to-teal-600/30 transition-all duration-300;
+  box-shadow: 0 4px 20px hsl(263 70% 50% / 0.2);
 }

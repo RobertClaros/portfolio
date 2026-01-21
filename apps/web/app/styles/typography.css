@@ -1,0 +1,184 @@
+/* Typography enhancements for beautiful and impactful text */
+
+/* Enhanced heading styles */
+.heading-gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--gradient-from)),
+    hsl(var(--gradient-via)),
+    hsl(var(--gradient-to))
+  );
+  @apply bg-clip-text text-transparent;
+  animation: text-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes text-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.heading-outline {
+  -webkit-text-stroke: 1px hsl(var(--gradient-from));
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-stroke: 1px hsl(var(--gradient-from));
+}
+
+.text-shadow-glow {
+  text-shadow:
+    0 0 10px hsl(var(--gradient-from) / 0.5),
+    0 0 20px hsl(var(--gradient-via) / 0.3),
+    0 0 30px hsl(var(--gradient-to) / 0.1);
+}
+
+.text-shadow-subtle {
+  text-shadow:
+    0 1px 2px hsl(var(--foreground) / 0.1),
+    0 2px 4px hsl(var(--foreground) / 0.05);
+}
+
+/* Enhanced text sizes and weights */
+.text-display {
+  @apply text-4xl md:text-6xl lg:text-7xl font-black leading-tight;
+  letter-spacing: -0.025em;
+}
+
+.text-hero {
+  @apply text-3xl md:text-5xl lg:text-6xl font-bold leading-tight;
+  letter-spacing: -0.02em;
+}
+
+.text-section {
+  @apply text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight;
+  letter-spacing: -0.015em;
+}
+
+.text-body-large {
+  @apply text-lg md:text-xl leading-relaxed;
+}
+
+.text-body {
+  @apply text-base leading-relaxed;
+}
+
+.text-body-small {
+  @apply text-sm leading-relaxed;
+}
+
+/* Enhanced text colors */
+.text-primary {
+  color: hsl(var(--primary));
+}
+
+.text-secondary {
+  color: hsl(var(--secondary));
+}
+
+.text-accent {
+  color: hsl(var(--gradient-from));
+}
+
+.text-muted {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Interactive text effects */
+.text-hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.text-hover-lift:hover {
+  transform: translateY(-2px);
+  color: hsl(var(--gradient-from));
+}
+
+.text-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.text-reveal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(var(--gradient-from) / 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.text-reveal:hover::before {
+  left: 100%;
+}
+
+/* Typography utilities */
+.font-mono-enhanced {
+  font-family: "JetBrains Mono", "Fira Code", "Monaco", monospace;
+  letter-spacing: 0.02em;
+}
+
+.font-serif-enhanced {
+  font-family: "Playfair Display", "Georgia", serif;
+  letter-spacing: -0.01em;
+}
+
+/* Reading improvements */
+.text-readable {
+  line-height: 1.7;
+  max-width: 65ch;
+}
+
+.text-readable-large {
+  line-height: 1.8;
+  font-size: 1.125rem;
+  max-width: 60ch;
+}
+
+/* Dark/light mode specific typography */
+@media (prefers-color-scheme: dark) {
+  .text-adaptive {
+    color: hsl(var(--foreground));
+  }
+
+  .text-adaptive-muted {
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .text-adaptive {
+    color: hsl(var(--foreground));
+  }
+
+  .text-adaptive-muted {
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+/* Enhanced contrast for accessibility */
+.text-high-contrast {
+  color: hsl(var(--foreground));
+  font-weight: 500;
+}
+
+.text-low-contrast {
+  color: hsl(var(--muted-foreground));
+  opacity: 0.8;
+}
+
+/* Animated counter text */
+.text-counter {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}

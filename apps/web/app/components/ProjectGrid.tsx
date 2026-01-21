@@ -24,18 +24,40 @@ const getProjects = (language: "es" | "en"): Project[] => [
         : "VENUS - Self-Hosted AI Ecosystem",
     description:
       language === "es"
-        ? "Infraestructura autohospedada completa con Ubuntu Server, CasaOS, flujos n8n con Agentes IA, y Túneles Cloudflare para acceso externo seguro. Automatiza consultas profesionales y programación de reuniones."
-        : "Complete self-hosted infrastructure with Ubuntu Server, CasaOS, n8n workflows with AI Agents, and Cloudflare Tunnels for secure external access. Automates professional inquiries and meeting scheduling.",
+        ? "Infraestructura Multitenant autohospedada de última generación con Ubuntu Server, Docker y CasaOS. Sistema centralizado que automatiza procesos empresariales mediante n8n, Agentes de IA inteligentes y túneles seguros Cloudflare. Alimenta aplicaciones críticas como Audio Pro (https://audiopro.robertclaros.com/) con arquitectura escalable y despliegue modular garantizando alta disponibilidad y gestión centralizada de múltiples servicios."
+        : "Next-generation self-hosted Multitenant infrastructure with Ubuntu Server, Docker and CasaOS. Centralized system that automates business processes through n8n, intelligent AI Agents and secure Cloudflare tunnels. Powers critical applications like Audio Pro (https://audiopro.robertclaros.com/) with scalable architecture and modular deployment ensuring high availability and centralized management of multiple services.",
     image: "/agent-no-bg.png",
     technologies: [
       "Ubuntu Server",
+      "Docker",
+      "CasaOS",
       "n8n",
       "AI Agents",
       "Cloudflare",
-      "Docker",
       "Node.js",
+      "Multitenant",
     ],
     featured: true,
+  },
+  {
+    title:
+      language === "es"
+        ? "Audio Pro - Gestión de Servicios de Audio"
+        : "Audio Pro - Audio Services Management",
+    description:
+      language === "es"
+        ? "Plataforma integral para la gestión de servicios de audio car e instalaciones profesionales. Tenant desplegado sobre infraestructura VENUS, demostrando capacidad de implementación modular con sistema completo para administración de clientes y agendamiento de servicios."
+        : "Comprehensive platform for car audio services management and professional installations. Tenant deployed on VENUS infrastructure, demonstrating modular deployment capability with complete system for client administration and service scheduling.",
+    image: "/unnamed.jpg",
+    demoUrl: "https://audiopro.robertclaros.com/",
+    technologies: [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Docker",
+      "Express.js",
+      "JWT",
+    ],
   },
   {
     title:
@@ -75,10 +97,10 @@ export default function ProjectGrid() {
       <div className="container-max">
         <MotionFade>
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text text-title">
               {t("projects.title")}
             </h2>
-            <p className="text-lg text-slate-800 max-w-2xl mx-auto">
+            <p className="text-lg max-w-2xl mx-auto text-description">
               {t("projects.subtitle")}
             </p>
           </div>
@@ -87,7 +109,11 @@ export default function ProjectGrid() {
         <div className="space-y-16 mb-16">
           {projects.map((project, index) => (
             <MotionFade key={project.title} delay={index * 0.15}>
-              <div className="max-w-4xl mx-auto">
+              <div
+                className={`max-w-4xl mx-auto p-8 project-card ${
+                  project.title.includes("VENUS") ? "project-venus" : ""
+                }`}
+              >
                 <div className="text-center mb-8">
                   {project.featured && (
                     <Badge variant="primary" className="mb-4 bg-violet-600/90">
@@ -97,18 +123,30 @@ export default function ProjectGrid() {
                         : "Featured Project"}
                     </Badge>
                   )}
-                  <h3 className="text-3xl md:text-4xl font-bold text-white mb-6 hover:text-violet-400 transition-colors">
+                  <h3
+                    className={`text-3xl md:text-4xl font-semibold mb-6 transition-all duration-300 ${
+                      project.title.includes("VENUS")
+                        ? "text-zinc-100 hover:text-cyan-300"
+                        : "text-zinc-200 hover:text-cyan-400"
+                    } tracking-tight`}
+                  >
                     {project.title}
                   </h3>
                 </div>
 
-                <p className="text-lg text-slate-300 leading-relaxed text-center mb-8">
+                <p
+                  className={`text-lg leading-relaxed text-center mb-8 ${
+                    project.title.includes("VENUS")
+                      ? "text-zinc-300"
+                      : "text-zinc-400"
+                  } text-description`}
+                >
                   {project.description}
                 </p>
 
                 <div className="space-y-6">
                   <div className="text-center">
-                    <p className="text-sm text-slate-800 mb-4 uppercase tracking-wider">
+                    <p className="text-sm mb-4 text-subtitle">
                       {t("projects.technologies")}
                     </p>
                     <div className="flex flex-wrap justify-center gap-2">
@@ -116,7 +154,7 @@ export default function ProjectGrid() {
                         <Badge
                           key={tech}
                           variant="secondary"
-                          className="bg-slate-700/50 text-slate-300 border-slate-600"
+                          className="badge-tech"
                         >
                           {tech}
                         </Badge>
@@ -125,14 +163,51 @@ export default function ProjectGrid() {
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      onClick={openChat}
-                      className="flex-1 sm:flex-initial"
-                    >
-                      💬 {language === "es" ? "Ver Demo" : "View Demo"}
-                    </Button>
+                    {project.title.includes("VENUS") ? (
+                      <>
+                        <Button
+                          size="lg"
+                          onClick={openChat}
+                          className="flex-1 sm:flex-initial btn-venus"
+                        >
+                          🚀{" "}
+                          {language === "es"
+                            ? "Explorar VENUS"
+                            : "Explore VENUS"}
+                        </Button>
+                        <Button
+                          size="lg"
+                          onClick={() =>
+                            window.open(
+                              "https://audiopro.robertclaros.com/",
+                              "_blank",
+                            )
+                          }
+                          className="flex-1 sm:flex-initial btn-glass"
+                        >
+                          🔗{" "}
+                          {language === "es"
+                            ? "Ver Tenant Activo"
+                            : "View Live Tenant"}
+                        </Button>
+                      </>
+                    ) : project.demoUrl ? (
+                      <Button
+                        size="lg"
+                        onClick={() => window.open(project.demoUrl, "_blank")}
+                        className="flex-1 sm:flex-initial btn-glass"
+                      >
+                        🔗 {language === "es" ? "Ver Tenant" : "View Tenant"}
+                      </Button>
+                    ) : (
+                      <Button
+                        size="lg"
+                        onClick={openChat}
+                        className="flex-1 sm:flex-initial btn-glass"
+                      >
+                        🏗️ {language === "es" ? "Arquitectura" : "Architecture"}
+                      </Button>
+                    )}
                     <Button
                       size="lg"
                       variant="ghost"

@@ -101,7 +101,7 @@ export default function ContactSection() {
             <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
               {t("contact.title")}
             </h2>
-            <p className="text-lg text-gray-900 max-w-2xl mx-auto">
+            <p className="text-lg text-slate-300 dark:text-slate-300 light:text-slate-700 dark:text-slate-300 dark:text-slate-300 light:text-slate-700 light:text-gray-800 max-w-2xl mx-auto">
               {t("contact.description")}
             </p>
           </div>
@@ -114,7 +114,9 @@ export default function ContactSection() {
                 <h3 className="text-2xl font-semibold text-white mb-6">
                   {t("contact.subtitle")}
                 </h3>
-                <p className="text-gray-300 mb-8">{t("contact.description")}</p>
+                <p className="text-slate-300 dark:text-slate-300 light:text-slate-700 dark:text-slate-300 dark:text-slate-300 light:text-slate-700 light:text-gray-700 mb-8">
+                  {t("contact.description")}
+                </p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
@@ -124,34 +126,14 @@ export default function ContactSection() {
                     delay={0.2 + index * 0.1}
                   >
                     {method.onClick ? (
-                      <div onClick={method.onClick} className="block">
-                        <Card className="p-4 text-center card-hover cursor-pointer border border-slate-200 dark:border-slate-700">
-                          <div className="text-2xl mb-2">{method.icon}</div>
-                          <h4 className="font-medium text-white mb-1">
-                            {method.title}
-                          </h4>
-                          <p className="text-sm text-gray-900">
-                            {method.value}
-                          </p>
-                        </Card>
-                      </div>
+                      <div onClick={method.onClick} className="block"></div>
                     ) : (
                       <a
                         href={method.action}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block"
-                      >
-                        <Card className="p-4 text-center card-hover cursor-pointer border border-slate-200 dark:border-slate-700">
-                          <div className="text-2xl mb-2">{method.icon}</div>
-                          <h4 className="font-medium text-white mb-1">
-                            {method.title}
-                          </h4>
-                          <p className="text-sm text-gray-900">
-                            {method.value}
-                          </p>
-                        </Card>
-                      </a>
+                      ></a>
                     )}
                   </MotionFade>
                 ))}
@@ -164,28 +146,28 @@ export default function ContactSection() {
                   </h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-gray-900">
+                      <span className="text-slate-400 dark:text-slate-400 light:text-slate-800">
                         {t("contact.methods.email")}
                       </span>
-                      <span className="text-gray-300">
+                      <span className="text-slate-300 dark:text-slate-300 light:text-slate-600">
                         {t("contact.responseTimes.email")}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-900">
+                      <span className="text-slate-400 dark:text-slate-400 light:text-slate-800">
                         {t("contact.methods.linkedin")}
                       </span>
-                      <span className="text-gray-300">
+                      <span className="text-slate-300 dark:text-slate-300 light:text-slate-600">
                         {t("contact.responseTimes.linkedin")}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-900">
+                      <span className="text-slate-400 dark:text-slate-400 light:text-slate-800">
                         {language === "es"
                           ? "Consultas de Proyectos"
                           : "Project Inquiries"}
                       </span>
-                      <span className="text-gray-300">
+                      <span className="text-slate-300 dark:text-slate-300 light:text-slate-600">
                         {t("contact.responseTimes.projects")}
                       </span>
                     </div>
@@ -206,7 +188,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-sm font-medium text-gray-300 mb-2"
+                      className="block text-sm font-medium text-slate-300 dark:text-slate-300 light:text-slate-700 mb-2"
                     >
                       {t("contact.form.name")} *
                     </label>
@@ -225,7 +207,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-gray-300 mb-2"
+                      className="block text-sm font-medium text-slate-300 dark:text-slate-300 light:text-slate-700 mb-2"
                     >
                       {t("contact.form.email")} *
                     </label>
@@ -245,7 +227,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-sm font-medium text-gray-300 mb-2"
+                    className="block text-sm font-medium text-slate-300 dark:text-slate-300 light:text-slate-700 mb-2"
                   >
                     {t("contact.form.subject")} *
                   </label>
@@ -264,7 +246,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-gray-300 mb-2"
+                    className="block text-sm font-medium text-slate-300 dark:text-slate-300 light:text-slate-700 mb-2"
                   >
                     {t("contact.form.message")} *
                   </label>
