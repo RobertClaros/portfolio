@@ -34,7 +34,7 @@ const translations = {
       greeting: "¡Hola! Soy",
       title: "Desarrollador Full Stack | Entusiasta de IA y Automatización",
       description:
-        "Desarrollador Full Stack con sólida experiencia en construcción de aplicaciones web modulares, escalables y de alto rendimiento usando React, Next.js, NestJS y Node.js. Especializado en integración de IA y automatización de flujos de trabajo con experiencia práctica en despliegue de infraestructura autohospedada.",
+        "Desarrollador Full Stack Developer e Ingeniero con sólida experiencia construyendo aplicaciones modulares, escalables y de alto rendimiento usando React 19, Next.js 15 y Node.js. Especializado en arquitecturas Monorepo (Turbo) modernas, integración de Agentes de IA y automatización avanzada de flujos de trabajo con n8n.",
       viewProjects: "Ver Proyectos",
       contactMe: "Contactar",
     },
@@ -42,9 +42,9 @@ const translations = {
       title: "Sobre Mí",
       subtitle: "Desarrollador con Pasión por la Innovación",
       description1:
-        "Soy un desarrollador Full Stack especializado en crear aplicaciones web modernas y escalables. Mi experiencia abarca desde el frontend interactivo con React y Next.js hasta el backend robusto con Node.js y NestJS.",
+        "Soy un Desarrollador Full Stack Developer e Ingeniero con sólida experiencia construyendo aplicaciones modulares, escalables y de alto rendimiento usando React 19, Next.js 15 y Node.js.",
       description2:
-        "Mi enfoque se centra en escribir código limpio, mantenible y eficiente. Me apasiona implementar las mejores prácticas de desarrollo y mantenerme actualizado con las últimas tecnologías y tendencias de la industria.",
+        "Me especializo en arquitecturas Monorepo (Turbo) modernas, integración de Agentes de IA y automatización avanzada de flujos de trabajo con n8n. Soy experto en el despliegue de infraestructura autohospedada (Linux/CasaOS), diseño de APIs robustas y gestión de estados complejos con Zustand y Redux Toolkit.",
       storyTitle: "Mi Historia",
       storyPara1:
         "Soy un ingeniero de software apasionado especializado en desarrollo frontend con una sólida base en tecnologías full-stack. Mi viaje en tecnología comenzó con curiosidad sobre cómo funcionan las cosas en la web, lo que evolucionó en una carrera enfocada en crear experiencias de usuario excepcionales.",
@@ -145,7 +145,7 @@ const translations = {
       greeting: "Hi! I'm",
       title: "Full Stack Developer | AI & Automation Enthusiast",
       description:
-        "Full Stack Developer with solid experience in building modular, scalable, and high-performance web applications using React, Next.js, NestJS, and Node.js. Specialized in AI integration and workflow automation with hands-on experience deploying self-hosted infrastructure.",
+        "Full Stack Developer and Engineer with solid experience building modular, scalable, and high-performance applications using React 19, Next.js 15, and Node.js. Specialized in modern Monorepo (Turbo) architectures, AI Agent integration, and advanced workflow automation with n8n.",
       viewProjects: "View Projects",
       contactMe: "Contact Me",
     },
@@ -153,9 +153,9 @@ const translations = {
       title: "About Me",
       subtitle: "Developer with a Passion for Innovation",
       description1:
-        "I'm a Full Stack Developer specializing in creating modern and scalable web applications. My experience spans from interactive frontend with React and Next.js to robust backend with Node.js and NestJS.",
+        "I am a Full Stack Developer and Engineer with solid experience building modular, scalable, and high-performance applications using React 19, Next.js 15, and Node.js.",
       description2:
-        "My focus is on writing clean, maintainable, and efficient code. I'm passionate about implementing development best practices and staying updated with latest technologies and industry trends.",
+        "I specialize in modern Monorepo (Turbo) architectures, AI Agent integration, and advanced workflow automation with n8n. Expert in deploying self-hosted infrastructure (Linux/CasaOS), designing robust APIs, and managing complex states with Zustand and Redux Toolkit.",
       storyTitle: "My Story",
       storyPara1:
         "I'm a passionate software engineer specializing in frontend development with a strong foundation in full-stack technologies. My journey in tech began with a curiosity about how things work on web, which evolved into a career focused on creating exceptional user experiences.",

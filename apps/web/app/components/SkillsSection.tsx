@@ -13,7 +13,8 @@ interface Skill {
 }
 
 const skills: Skill[] = [
-  // Frontend
+ is already there at 16, wait let me check the file content again.
+
   {
     name: "React",
     level: 90,
@@ -45,7 +46,7 @@ const skills: Skill[] = [
     color: "from-purple-500 to-pink-500",
   },
 
-  // Backend
+
   {
     name: "Node.js",
     level: 85,
@@ -77,7 +78,7 @@ const skills: Skill[] = [
     color: "from-green-600 to-emerald-700",
   },
 
-  // AI & Automation
+
   {
     name: "n8n",
     level: 85,
@@ -97,7 +98,7 @@ const skills: Skill[] = [
     color: "from-green-500 to-teal-500",
   },
 
-  // Tools & DevOps
+
   {
     name: "Docker",
     level: 75,
@@ -123,7 +124,7 @@ const skills: Skill[] = [
     color: "from-gray-600 to-orange-600",
   },
 
-  // Other Languages
+
   {
     name: "Java",
     level: 75,
@@ -154,87 +155,78 @@ export default function SkillsSection() {
     tools: t("skills.devops"),
     other: t("skills.other"),
   };
-  const groupedSkills = Object.entries(
-    skills.reduce(
-      (acc, skill) => {
-        if (!acc[skill.category]) {
-          acc[skill.category] = [];
-        }
-        acc[skill.category]!.push(skill);
-        return acc;
-      },
-      {} as Record<string, Skill[]>,
-    ),
-  );
+  const categoriesOrder = ["frontend", "backend", "ai", "tools", "other"] as const;
+  
+  const groupedSkills = categoriesOrder
+    .map(category => ({
+      category,
+      name: categories[category],
+      skills: skills.filter(s => s.category === category)
+    }))
+    .filter(group => group.skills.length > 0);
 
   return (
-    <section id="skills" className="section-padding bg-gray-900/30">
+    <section id="skills" className="section-padding">
       <div className="container-max">
         <MotionFade>
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
               {t("skills.title")}
             </h2>
-            <p className="text-lg text-gray-900 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {t("skills.subtitle")}
             </p>
           </div>
         </MotionFade>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {groupedSkills.map(([category, categorySkills], categoryIndex) => (
-            <MotionFade key={category} delay={categoryIndex * 0.1}>
+          {groupedSkills.map((group, categoryIndex) => (
+            <MotionFade key={group.category} delay={categoryIndex * 0.1}>
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-6">
-                  <h3 className="text-2xl font-semibold text-white">
-                    {categories[category as keyof typeof categories]}
+                  <h3 className="text-2xl font-semibold text-foreground">
+                    {group.name}
                   </h3>
                   <Badge variant="primary">
-                    {categorySkills.length} technologies
+                    {group.skills.length} technologies
                   </Badge>
                 </div>
 
                 <div className="space-y-4">
-                  {categorySkills.map((skill, index) => (
-                    <MotionFade
+                  {group.skills.map((skill, index) => (
+                    <div
                       key={skill.name}
-                      delay={categoryIndex * 0.1 + index * 0.05}
+                      className="space-y-2"
                     >
-                      <div className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium text-white">
+                      <MotionFade delay={categoryIndex * 0.1 + index * 0.05}>
+                        <div className="flex justify-between items-center mb-1">
+                          <span className="font-medium text-foreground">
                             {skill.name}
                           </span>
                           <div className="flex items-center gap-2">
-                            <span className="text-sm text-gray-900">
+                            <span className="text-sm text-muted-foreground">
                               {skill.level}%
                             </span>
-                            <div
-                              className="w-2 h-2 rounded-full bg-gradient-to-r opacity-60"
-                              style={{
-                                backgroundImage: `linear-gradient(to right, ${skill.color.split(" ").join(", ")})`,
-                              }}
-                            />
                           </div>
                         </div>
 
-                        <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-2 bg-muted rounded-full overflow-hidden">
                           <motion.div
                             className={`h-full bg-gradient-to-r ${skill.color} relative`}
                             initial={{ width: 0 }}
                             whileInView={{ width: `${skill.level}%` }}
-                            viewport={{ once: true, margin: "-100px" }}
+                            viewport={{ once: true }}
                             transition={{
-                              duration: 1,
-                              delay: categoryIndex * 0.1 + index * 0.05,
+                              duration: 1.2,
+                              delay: 0.2,
                               ease: "easeOut",
                             }}
                           >
                             <div className="absolute inset-0 bg-white/20 animate-pulse" />
                           </motion.div>
                         </div>
-                      </div>
-                    </MotionFade>
+                      </MotionFade>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -244,13 +236,13 @@ export default function SkillsSection() {
 
         <MotionFade delay={0.5}>
           <div className="text-center mt-12">
-            <p className="text-gray-900 mb-6">
+            <p className="text-muted-foreground mb-6">
               Always learning and exploring new technologies
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               {["FastAPI", "GraphQL", "Redis", "Kubernetes", "Rust"].map(
                 (tech) => (
-                  <Badge key={tech} variant="secondary" className="opacity-60">
+                  <Badge key={tech} variant="secondary">
                     {tech}
                   </Badge>
                 ),

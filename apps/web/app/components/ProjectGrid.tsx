@@ -126,21 +126,15 @@ export default function ProjectGrid() {
                   <h3
                     className={`text-3xl md:text-4xl font-semibold mb-6 transition-all duration-300 ${
                       project.title.includes("VENUS")
-                        ? "text-zinc-100 hover:text-cyan-300"
-                        : "text-zinc-200 hover:text-cyan-400"
+                        ? "text-foreground hover:text-cyan-600 dark:text-zinc-100 dark:hover:text-cyan-300"
+                        : "text-foreground hover:text-cyan-600 dark:text-zinc-200 dark:hover:text-cyan-400"
                     } tracking-tight`}
                   >
                     {project.title}
                   </h3>
                 </div>
 
-                <p
-                  className={`text-lg leading-relaxed text-center mb-8 ${
-                    project.title.includes("VENUS")
-                      ? "text-zinc-300"
-                      : "text-zinc-400"
-                  } text-description`}
-                >
+                <p className="text-lg leading-relaxed text-center mb-8 text-description">
                   {project.description}
                 </p>
 
@@ -219,7 +213,6 @@ export default function ProjectGrid() {
                   </div>
                 </div>
 
-                {/* Divider between projects */}
                 {index < projects.length - 1 && (
                   <div className="mt-16 flex justify-center">
                     <div className="w-24 h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div>
@@ -259,12 +252,12 @@ export default function ProjectGrid() {
                       {language === "es" ? "Potenciado por IA" : "AI Powered"}
                     </Badge>
                   </div>
-                  <h3 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+                  <h3 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
                     {language === "es"
                       ? "Conoce tu Asistente IA"
                       : "Meet Your AI Assistant"}
                   </h3>
-                  <p className="text-lg text-slate-300 mb-6 leading-relaxed">
+                  <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
                     {language === "es"
                       ? "¿Tienes preguntas sobre mis proyectos, quieres discutir colaboraciones potenciales o necesitas conocimientos técnicos? Mi asistente IA está entrenado con todo mi portafolio y puede proporcionar información detallada sobre mi trabajo, tecnologías y experiencia."
                       : "Have questions about my projects, want to discuss potential collaborations, or need technical insights? My AI assistant is trained on my entire portfolio and can provide detailed information about my work, technologies, and experience."}

@@ -33,17 +33,11 @@ export default function ContactSection() {
     setSubmitStatus("idle");
 
     try {
-      // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      // Here you would normally send the data to your backend
-      console.log("Form submitted:", formData);
-
       setSubmitStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (error) {
       setSubmitStatus("error");
-      console.error("Form submission error:", error);
     } finally {
       setIsSubmitting(false);
     }
@@ -60,23 +54,11 @@ export default function ContactSection() {
       icon: "💼",
       title: t("contact.methods.linkedin"),
       value: "linkedin.com/in/robertclaros",
-      action: "https://linkedin.com/in/robertclaros",
-    },
-    {
-      icon: "🐙",
-      title: t("contact.methods.github"),
-      value: "github.com/robertclaros",
-      action: "https://github.com/robertclaros",
-    },
-    {
-      icon: "💼",
-      title: "LinkedIn",
-      value: "linkedin.com/in/robertclaros",
       action: "https://www.linkedin.com/in/robert-claros-chavez/",
     },
     {
       icon: "🐙",
-      title: "GitHub",
+      title: t("contact.methods.github"),
       value: "github.com/RobertClaros",
       action: "https://github.com/RobertClaros",
     },
@@ -94,14 +76,14 @@ export default function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="section-padding bg-gray-900/30">
+    <section id="contact" className="section-padding">
       <div className="container-max">
         <MotionFade>
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
               {t("contact.title")}
             </h2>
-            <p className="text-lg text-slate-300 dark:text-slate-300 light:text-slate-700 dark:text-slate-300 dark:text-slate-300 light:text-slate-700 light:text-gray-800 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {t("contact.description")}
             </p>
           </div>
@@ -111,10 +93,10 @@ export default function ContactSection() {
           <MotionFade delay={0.1}>
             <div className="space-y-8">
               <div>
-                <h3 className="text-2xl font-semibold text-white mb-6">
+                <h3 className="text-2xl font-semibold text-foreground mb-6">
                   {t("contact.subtitle")}
                 </h3>
-                <p className="text-slate-300 dark:text-slate-300 light:text-slate-700 dark:text-slate-300 dark:text-slate-300 light:text-slate-700 light:text-gray-700 mb-8">
+                <p className="text-muted-foreground mb-8">
                   {t("contact.description")}
                 </p>
               </div>
@@ -141,33 +123,33 @@ export default function ContactSection() {
 
               <MotionFade delay={0.6}>
                 <Card className="p-6">
-                  <h4 className="font-semibold text-white mb-4">
+                  <h4 className="font-semibold text-foreground mb-4">
                     {t("contact.responseTime")}
                   </h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-slate-400 dark:text-slate-400 light:text-slate-800">
+                      <span className="text-muted-foreground">
                         {t("contact.methods.email")}
                       </span>
-                      <span className="text-slate-300 dark:text-slate-300 light:text-slate-600">
+                      <span className="text-foreground font-medium">
                         {t("contact.responseTimes.email")}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400 dark:text-slate-400 light:text-slate-800">
+                      <span className="text-muted-foreground">
                         {t("contact.methods.linkedin")}
                       </span>
-                      <span className="text-slate-300 dark:text-slate-300 light:text-slate-600">
+                      <span className="text-foreground font-medium">
                         {t("contact.responseTimes.linkedin")}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400 dark:text-slate-400 light:text-slate-800">
+                      <span className="text-muted-foreground">
                         {language === "es"
                           ? "Consultas de Proyectos"
                           : "Project Inquiries"}
                       </span>
-                      <span className="text-slate-300 dark:text-slate-300 light:text-slate-600">
+                      <span className="text-foreground font-medium">
                         {t("contact.responseTimes.projects")}
                       </span>
                     </div>
@@ -179,7 +161,7 @@ export default function ContactSection() {
 
           <MotionFade delay={0.2}>
             <Card className="p-8">
-              <h3 className="text-2xl font-semibold text-white mb-6">
+              <h3 className="text-2xl font-semibold text-foreground mb-6">
                 {t("contact.form.title")}
               </h3>
 
@@ -188,7 +170,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-sm font-medium text-slate-300 dark:text-slate-300 light:text-slate-700 mb-2"
+                      className="block text-sm font-medium text-muted-foreground mb-2"
                     >
                       {t("contact.form.name")} *
                     </label>
@@ -199,7 +181,7 @@ export default function ContactSection() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                      className="w-full px-4 py-2 bg-secondary border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-colors"
                       placeholder={t("contact.form.namePlaceholder")}
                     />
                   </div>
@@ -207,7 +189,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-slate-300 dark:text-slate-300 light:text-slate-700 mb-2"
+                      className="block text-sm font-medium text-muted-foreground mb-2"
                     >
                       {t("contact.form.email")} *
                     </label>
@@ -218,7 +200,7 @@ export default function ContactSection() {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                      className="w-full px-4 py-2 bg-secondary border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-colors"
                       placeholder={t("contact.form.emailPlaceholder")}
                     />
                   </div>
@@ -227,7 +209,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-sm font-medium text-slate-300 dark:text-slate-300 light:text-slate-700 mb-2"
+                    className="block text-sm font-medium text-muted-foreground mb-2"
                   >
                     {t("contact.form.subject")} *
                   </label>
@@ -238,7 +220,7 @@ export default function ContactSection() {
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                    className="w-full px-4 py-2 bg-secondary/30 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-colors"
                     placeholder={t("contact.form.subjectPlaceholder")}
                   />
                 </div>
@@ -246,7 +228,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-slate-300 dark:text-slate-300 light:text-slate-700 mb-2"
+                    className="block text-sm font-medium text-muted-foreground mb-2"
                   >
                     {t("contact.form.message")} *
                   </label>
@@ -257,7 +239,7 @@ export default function ContactSection() {
                     onChange={handleInputChange}
                     required
                     rows={5}
-                    className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors resize-vertical"
+                    className="w-full px-4 py-2 bg-secondary border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-colors resize-vertical"
                     placeholder={t("contact.form.messagePlaceholder")}
                   />
                 </div>

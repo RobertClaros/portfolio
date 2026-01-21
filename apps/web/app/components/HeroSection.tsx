@@ -22,7 +22,6 @@ export default function HeroSection() {
       id="home"
       className="min-h-screen flex items-center justify-center relative overflow-hidden"
     >
-      {/* Background elements */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-violet-900/20 via-background to-background"></div>
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-violet-600/10 rounded-full filter blur-3xl animate-pulse-slow"></div>
@@ -42,14 +41,14 @@ export default function HeroSection() {
               <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
                 <span className="gradient-text">Robert Claros</span>
               </h1>
-              <p className="text-2xl md:text-3xl text-slate-300 font-light">
+              <p className="text-2xl md:text-3xl text-muted-foreground font-light">
                 {t("hero.title")}
               </p>
             </div>
           </MotionFade>
 
           <MotionFade delay={0.2}>
-            <p className="text-lg md:text-xl text-slate-700 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-foreground max-w-3xl mx-auto leading-relaxed">
               {t("hero.description")}
             </p>
           </MotionFade>
@@ -96,7 +95,7 @@ export default function HeroSection() {
           </MotionFade>
 
           <MotionFade delay={0.6}>
-            <div className="flex justify-center gap-6 text-slate-700 flex-wrap max-w-2xl mx-auto">
+            <div className="flex justify-center gap-6 text-muted-foreground flex-wrap max-w-2xl mx-auto">
               {[
                 "React",
                 "Next.js",
@@ -118,7 +117,7 @@ export default function HeroSection() {
           <MotionFade delay={0.8}>
             <div className="flex justify-center">
               <motion.div
-                className="text-slate-800 cursor-pointer"
+                className="text-foreground cursor-pointer"
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
                 onClick={() => scrollToSection("about")}

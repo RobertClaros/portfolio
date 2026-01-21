@@ -112,8 +112,8 @@ export default function Header() {
                         }}
                         className={`text-sm font-medium transition-colors ${
                           activeSection === item.href.substring(1)
-                            ? "text-violet-400"
-                            : "text-slate-700 hover:text-foreground"
+                            ? "text-violet-600 dark:text-violet-400"
+                            : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
                         {t(item.key)}
@@ -144,7 +144,7 @@ export default function Header() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-slate-700 hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground"
               >
                 <svg
                   className="w-6 h-6"
@@ -186,8 +186,8 @@ export default function Header() {
                     }}
                     className={`block px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       activeSection === item.href.substring(1)
-                        ? "bg-violet-600/20 text-violet-400"
-                        : "text-slate-700 hover:text-foreground hover:bg-accent/50"
+                        ? "bg-violet-600/20 text-violet-600 dark:text-violet-400"
+                        : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
                     }`}
                   >
                     {t(item.key)}

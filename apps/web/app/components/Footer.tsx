@@ -39,7 +39,6 @@ export default function Footer() {
     <footer className="bg-muted/50 border-t border-border">
       <div className="container-max px-6 py-12">
         <div className="grid md:grid-cols-3 gap-8">
-          {/* About */}
           <MotionFade>
             <div className="space-y-4">
               <div className="flex items-center space-x-2">
@@ -50,14 +49,13 @@ export default function Footer() {
                   Robert Claros
                 </span>
               </div>
-              <p className="text-slate-700 text-sm">
+              <p className="text-muted-foreground text-sm">
                 Software Engineer passionate about building exceptional web
                 experiences with modern technologies.
               </p>
             </div>
           </MotionFade>
 
-          {/* Quick Links */}
           <MotionFade delay={0.1}>
             <div className="space-y-4">
               <h3 className="font-semibold text-foreground">
@@ -94,7 +92,7 @@ export default function Footer() {
                           element.scrollIntoView({ behavior: "smooth" });
                         }
                       }}
-                      className="text-gray-900 hover:text-white text-sm transition-colors"
+                      className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                     >
                       {link.label}
                     </a>
@@ -104,7 +102,6 @@ export default function Footer() {
             </div>
           </MotionFade>
 
-          {/* Connect */}
           <MotionFade delay={0.2}>
             <div className="space-y-4">
               <h3 className="font-semibold text-foreground">Connect</h3>
@@ -115,7 +112,7 @@ export default function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-slate-700 hover:text-foreground text-sm transition-colors group"
+                    className="flex items-center gap-2 text-muted-foreground hover:text-foreground text-sm transition-colors group"
                   >
                     <span className="text-lg group-hover:scale-110 transition-transform">
                       {link.icon}
@@ -128,11 +125,10 @@ export default function Footer() {
           </MotionFade>
         </div>
 
-        {/* Bottom section */}
         <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <MotionFade delay={0.3}>
-              <p className="text-slate-700 text-sm">
+              <p className="text-muted-foreground text-sm">
                 © {currentYear} Robert Claros. {t("footer.builtWith")} Next.js,
                 TypeScript,
                 {t("footer.and")} Tailwind CSS.
@@ -145,7 +141,7 @@ export default function Footer() {
                   variant="ghost"
                   size="sm"
                   onClick={scrollToTop}
-                  className="text-gray-900 hover:text-white"
+                  className="text-muted-foreground hover:text-foreground"
                 >
                   Back to Top ↑
                 </Button>

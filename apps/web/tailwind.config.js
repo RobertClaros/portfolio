@@ -18,6 +18,8 @@ const config = {
         "accent-foreground": "hsl(var(--accent-foreground))",
         border: "hsl(var(--border))",
         ring: "hsl(var(--ring))",
+        card: "hsl(var(--card))",
+        "card-foreground": "hsl(var(--card-foreground))",
       },
     },
   },

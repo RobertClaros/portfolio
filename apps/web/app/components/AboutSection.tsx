@@ -10,9 +10,14 @@ export default function AboutSection() {
         <h2 className="text-4xl font-bold mb-4 gradient-text">
           {t("about.title")}
         </h2>
-        <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-          {t("about.subtitle")}
-        </p>
+        <div className="max-w-4xl mx-auto space-y-6">
+          <p className="text-xl text-foreground leading-relaxed">
+            {t("about.description1")}
+          </p>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            {t("about.description2")}
+          </p>
+        </div>
       </div>
     </section>
   );

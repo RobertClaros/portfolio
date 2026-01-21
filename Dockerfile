@@ -1,4 +1,4 @@
-# Version v1.3 - Portfolio con AI Assistant y diseño minimalista
+# Version v1.4 - Portfolio con corrección de puerto para Cloudflare
 FROM node:20-alpine AS base
 
 # 1. Pruning
@@ -33,6 +33,10 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# Cambiamos el puerto por defecto a 4000
+ENV PORT=4000
+ENV HOSTNAME="0.0.0.0"
+
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
@@ -42,9 +46,7 @@ COPY --from=installer --chown=nextjs:nodejs /app/apps/web/.next/static ./apps/we
 
 USER nextjs
 
-EXPOSE 3000
-
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
+# Exponemos el puerto 4000
+EXPOSE 4000
 
 CMD ["node", "apps/web/server.js"]
