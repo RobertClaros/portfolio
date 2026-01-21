@@ -13,7 +13,7 @@ interface Skill {
 }
 
 const skills: Skill[] = [
- is already there at 16, wait let me check the file content again.
+
 
   {
     name: "React",
